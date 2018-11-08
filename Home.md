@@ -10,7 +10,7 @@ The aim is to follow a particle predefined path which is made generation and com
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
-The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your robot to move quickly towards the path.
+The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
 
 
 Subscribing to ROS-SEVA1/odom, odometry gives us initial vehicle pose controller
