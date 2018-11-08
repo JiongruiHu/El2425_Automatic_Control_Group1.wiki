@@ -5,9 +5,9 @@ The aim is to follow a particle predefined path which is made generation and com
 
 (Path_points.py does this task).The Arena is 4x4m hence we have taken 36 points
 
-1.'circle' returns x,y value in circle with radius 1m, from the origin.
-2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
-3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
+* 1.'circle' returns x,y value in circle with radius 1m, from the origin.
+* 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
+* 3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
