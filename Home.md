@@ -1,0 +1,34 @@
+Welcome to the El2425_Automatic_Control_Group1 wiki!
+
+Path Following functionality
+The aim is to follow a particle predefined path which is made generation and combination of points. 
+
+(Path_points.py does this task).The Arena is 4x4m hence we have taken 36 points
+1.'circle' returns x,y value in circle with radius 1m, from the origin.
+2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
+3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
+
+PurePursit Tracking
+ It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
+The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your robot to move quickly towards the path.
+
+
+Subscribing to ROS-SEVA1/odom, odometry gives us initial vehicle pose controller
+The iteration is runned while the self-path points are not empty or it hasnt reached the goal.
+the heading is the initial angular pose.L is length between front and rear tyre=0.32,ld is the distnce between intial pose from mocap and intial self goal,Des_heading  gives us the desied angle to move in curve,phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
+logic:if des is more then 45
+make phi 45
+if des_phi is less then -45 make it -45.
+else make phi=des phi
+repeat this iteration till x,y reaches goal within the tolerance level set by user,in our case it is 0.1
+
+
+
+Interfacing the vehcile to lab enviornment commands to run before running the controller.
+Connect to SML lab server-ssh nvidia@11.0.1.5
+Password: nvidia
+rosrun rosserial_python serial_node.py _port:=/dev/ttyACM0 _baud:=115200
+
+Connect to your vehicel getting mocap data via
+roslaunch qualisys qualisys.luanch 
+roslaunch qualisys qualisys_odom.launch model:=SVEA1
