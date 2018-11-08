@@ -26,3 +26,5 @@ To run the code on the robot, first ssh into it with
 You need to ensure that the new changes are updated to the robot. To do this, run
 
 `git pull origin master`
+
+That should do it! Remember to run `catkin_make` from the ~/catkin_ws directory whenever you have added a new executable file.
