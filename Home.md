@@ -29,9 +29,7 @@ repeat this iteration till x,y reaches goal within the tolerance level set by us
 commands to run before running the controller.
 Connect to SML lab server-
 _ssh nvidia@11.0.1.5_
-_Password: nvidia_
-_rosrun rosserial_python serial_node.py _port:=/dev/ttyACM0 _baud:=115200_
+_Password: Nevada
 
-Connect to your vehicel getting mocap data via
-_roslaunch qualisys qualisys.luanch _
-_roslaunch qualisys qualisys_odom.launch model:=SVEA1_
+Connect to your vehicle getting mocap data via
+_roslaunch low_level_interface SVEA1.launch
