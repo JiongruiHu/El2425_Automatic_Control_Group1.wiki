@@ -31,5 +31,5 @@ Connect to SML lab server-
 _ssh nvidia@11.0.1.5_
 _Password: Nevada
 
-Connect to your vehicle getting mocap data via
-_roslaunch low_level_interface SVEA1.launch
+Connect to your vehicle getting mocap data via :
+ roslaunch low_level_interface SVEA1.launch
