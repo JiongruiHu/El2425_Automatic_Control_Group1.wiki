@@ -21,11 +21,11 @@ _logic:if des is more then 45_
 _make phi 45_
 _if des_phi is less then -45 make it -45._
 _else make phi=des phi_
-repeat this iteration till x,y reaches goal within the tolerance level set by user,in our case it is 0.1
+repeat this iteration till x,y reaches the goal within the tolerance level set by the user,in our case it is 0.1
 
 
 
-### Interfacing the vehcile to lab enviornment 
+### Interfacing the vehicle to lab environment 
 commands to run before running the controller.
 Connect to SML lab server-
 _ssh nvidia@11.0.1.5_
@@ -33,3 +33,9 @@ _Password: Nevada
 
 Connect to your vehicle getting mocap data via :
  roslaunch low_level_interface SVEA1.launch
+
+# E-Stop Functionality
+The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
+## Lidar
+The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m.It gives us inf.### Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold.Speed is updated to -10.Once it is removed speed takes back to course of origional speed.
+The code is incorporated with pure pursit path planning with speed controller.
