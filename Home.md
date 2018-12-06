@@ -39,3 +39,6 @@ The Vehicle should stop immediately if it encounters an obstacle in front of it.
 ## Lidar
 The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m.It gives us inf.### Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold.Speed is updated to -10.Once it is removed speed takes back to course of origional speed.
 The code is incorporated with pure pursit path planning with speed controller.
+
+
+# Parellel parking functionality
