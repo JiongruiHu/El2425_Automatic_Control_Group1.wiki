@@ -42,3 +42,5 @@ The code is incorporated with pure pursit path planning with speed controller.
 
 
 # Parellel parking functionality
+
+#Recatangualar path follwing and detection
