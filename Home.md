@@ -95,6 +95,11 @@ The Vehicle should stop immediately if it encounters an obstacle in front of it.
 ## Lidar
 The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf.Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
 The code is incorporated with pure pursuit path planning with speed controller.
+
+# Parallel parking functionality
+
+## Rectangular path following and detection or integration with parallel parking
+The vehicle runs into a rectangular path from any current location inside the lab, as described above in this document.The lidar looks for an obstacle(vehicle) ,and turn the boolean value(detected) true if it has found the vehicle.
 ```
 def obstacle_detected(angles,ranges):
     global DETECTED, Estop, WAITING_FOR_START
@@ -113,13 +118,28 @@ def obstacle_detected(angles,ranges):
     if none_detected:
          WAITING_FOR_START = False
 ```
-
-
-# Parallel parking functionality
-
-## Rectangular path following and detection or integration with parallel parking
-The vehicle runs into a rectangular path from any current location inside the lab, as described above in this document.The lidar looks for an obstacle(vehicle) in an angle range from 
+## Allinging the vehicle in parellel to parking vehicle.
+We often see that the starting location in order to implement the parallel parking is very important, hence its important to align with respect to the parked vehicle.
+```
+x,_y = path[current_point]
+                _x1,_y1 = path[(current_point+1)%NPOINTS]
+                if(_x == _x1):
+                    if(_y < _y1):
+                        point=[xr,_y-1]
+                        _point = point
+                    elif(_y > _y1):
+                        point=[xr,_y+1]
+                        _point = point
+                elif(_y == _y1):
+                    if(_x < _x1):
+                        point=[_x-1,yr]
+                        _point = point
+                    elif(_x > _x1):
+                        point=[_x+1,yr]
+                        _point = point
+```
 ## Finding the parking space
+##changing lane
 ## Parallel parking 
 ## Reverse parking
 
