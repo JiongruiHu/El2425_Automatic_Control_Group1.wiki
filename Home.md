@@ -17,7 +17,7 @@ The aim is to follow a particle predefined path which is made generation and com
 
 * 1.'circle' returns x,y value in circle with radius 1m, from the origin.
 * 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
-* 3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
+* 3. 'Ellipse'the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
 
 # Path Following in a square
 ## Generating points on Square path
