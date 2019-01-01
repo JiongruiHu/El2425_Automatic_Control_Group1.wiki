@@ -157,7 +157,27 @@ It is important to have certain outward distance from the parking spot as it aff
         x_goal, y_goal = xr + x_distance, yr + y_distance
         self.path = adjustable_path_points("linear", (x_start, y_start), (x_goal, y_goal))
 ```
-## Parallel parking 
+## Parallel parking
+Based on the distance of the parking space forward and reverse parking is decided.
 ## Reverse parking
+The  vechile stops at the edge of second corern at a certain outward distance then arctan function is used to genrate a reverse arctan path which parks the vehicle backwards,the angle is then corrected and vehicle moves a certain ditance forward close to the second vehicle.
+```
+ def parallell_parking_backwards(self):
+        self.preparing_to_park = False
+        self.going_backwards = True
+        rospy.sleep(1.0)
+        xr, yr = self.car_pose.pose.pose.position.x, self.car_pose.pose.pose.position.y
+        print("Planning path...")
+        #savetxt("/home/nvidia/catkin_ws/obs_without.csv", self.obs_list, delimiter=",")
+        self.path = adjustable_path_points("parking", self.Atan_start, heading=self.pp_heading)
+        self.pp_path = copy(self.path)
+        print("Building path...")
+        #self.path = steerings
+        self.ld = 0.35
+        self.change_to_reversed()
+        self.__pure_pursuit()
+        self.parked = False
+```
 ## Forward parking
+
 ## Leaving the parking space and joining the path
