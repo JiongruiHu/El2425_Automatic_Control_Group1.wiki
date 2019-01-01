@@ -61,4 +61,4 @@ The code is incorporated with pure pursuit path planning with speed controller.
 
 # Parellel parking functionality
 
-##Recatangualar path follwing and detection integration with parellel parking
+## Recatangualar path follwing and detection integration with parellel parking
