@@ -25,8 +25,6 @@ The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, f
       closest = distance
       point=i
 ```return point
-
-
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
