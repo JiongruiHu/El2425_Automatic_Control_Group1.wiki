@@ -60,8 +60,8 @@ The look-ahead distance is how far along the path the vehicle should look from t
 
 Subscribing to ROS-SEVA1/odom, odometry gives us initial vehicle pose controller
 The iteration is run while the self-path points are not empty or it hasn't reached the goal.
-the heading is the initial angular pose.L is length between front and rear tyre=0.32,ld is the distnce between intial pose from mocap and intial self goal,Des_heading  gives us the desied angle to move in curve,phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
-_logic:if des is more then 45_
+the heading is the initial angular pose.L is length between front and rear tyre=0.32,ld is the distance between initial pose from mocap and initial self-goal,Des_heading  gives us the desired angle to move in curve,phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
+_logic: if des is more then 45_
 _make phi 45_
 _if des_phi is less then -45 make it -45._
 _else make phi=des phi_
@@ -93,7 +93,7 @@ The steer is published out on ROS.
 # E-Stop Functionality
 The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
 ## Lidar
-The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf.Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
+The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf. Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
 The code is incorporated with pure pursuit path planning with speed controller.
 
 # Parallel parking functionality
@@ -140,8 +140,24 @@ x,_y = path[current_point]
 ```
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
-## changing lane
+The basic idea is detect the corners on the vehicles parked inorder to find the parking spot.In other words,look for the range value of lidar once the parking is activated,it will be constant while its detecting the vehicle(First corner) and then decrease when there is parking gap and again increase when next parellel vehicle is detected(Second corner).Therfore  we use this angles of these corner detections to move the vehicle in reverse or forward parking.if the gap is less then 0.7 then reverse park otherwise forward park. 
+
+## Changing lane
+It is important to have certain outward distance from the parking spot as it affects parking, the vehicle Changes a linear path to another in a certain outward distance away.
+```
+ def change_lane(self, parallell_distance, outward_distance):
+        initial_p_dist = 0.2
+        xr, yr, __ = self.__find_current_position()
+        heading = arctan2(self.path[1][1]-self.path[0][1], self.path[1][0] - self.path[0][0])
+        x_init = initial_p_dist * cos(heading) - outward_distance * sin(heading)
+        y_init = initial_p_dist * sin(heading) + outward_distance * cos(heading)
+        x_distance = parallell_distance * cos(heading) - outward_distance * sin(heading)
+        y_distance = parallell_distance * sin(heading) + outward_distance * cos(heading)
+        x_start, y_start = xr + x_init, yr + y_init
+        x_goal, y_goal = xr + x_distance, yr + y_distance
+        self.path = adjustable_path_points("linear", (x_start, y_start), (x_goal, y_goal))
+```
 ## Parallel parking 
 ## Reverse parking
-
-## coming out of parking space and joining the path
+## Forward parking
+## Leaving the parking space and joining the path
