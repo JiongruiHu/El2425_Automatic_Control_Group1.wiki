@@ -57,6 +57,8 @@ def __choose_speed(self, phi):
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
 
+![Geometry of the pure pursuit algorithm](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/Geometry-of-the-pure-pursuit-algorithm.jpg)
+
 
 Subscribing to ROS-SEVA1/odom, odometry gives us initial vehicle pose controller
 The iteration is run while the self-path points are not empty or it hasn't reached the goal.
