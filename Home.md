@@ -15,16 +15,7 @@ The aim is to follow a particle predefined path which is made generation and com
 ## Generating points on Square path
 The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure pursit algorithm to move the vehicle in this rectangle.
 ## Finding the closest point in Rectangular path from the current location
-```def closest_point():
-  global xr,yr,path
-  closest=dist((xr,yr),path[0])
-  point=0
-  for i in range(0,len(path)):
-    distance=dist((xr,yr),path[i])
-    if(distance<closest):
-      closest = distance
-      point=i
-```return point
+
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
