@@ -119,7 +119,7 @@ def obstacle_detected(angles,ranges):
          WAITING_FOR_START = False
 ```
 ## Allinging the vehicle in parellel to parking vehicle.
-We often see that the starting location in order to implement the parallel parking is very important, hence its important to align with respect to the parked vehicle.
+We often see that the starting location in order to implement the parallel parking is very important, hence its important to align with respect to the parked vehicle. If the vehicle is moving in X-axis, if it's moving in positive x it decreases the location by 1 and if it's moving in negative x-direction it increases the location by 1,it is similar in Y axis.
 ```
 x,_y = path[current_point]
                 _x1,_y1 = path[(current_point+1)%NPOINTS]
@@ -138,6 +138,7 @@ x,_y = path[current_point]
                         point=[_x+1,yr]
                         _point = point
 ```
+once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
 ##changing lane
 ## Parallel parking 
