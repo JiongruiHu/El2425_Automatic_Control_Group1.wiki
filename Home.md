@@ -203,6 +203,7 @@ def parallell_parking_forwards(self):
 
 ## Leaving the parking space and joining the path
 This function is used to leave the parking space after a certain time.This is done using adjustable path fucntion based on the goal position which heading (which is based distance ranges).
+Once it comes out of the parking space it rejoins the the rectangular path again,which is described in the text above.
 ```
  def leave_from_parking(self, howparked):
         #preprocess the scan data, take away the inf datas
