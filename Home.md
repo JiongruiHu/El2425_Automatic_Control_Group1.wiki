@@ -1,5 +1,7 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
 
+The location of the vehicle is detected by the motion cameras placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
+
 # Path Following functionality
 The aim is to follow a particle predefined path which is made generation and combination of points. 
 
@@ -8,6 +10,10 @@ The aim is to follow a particle predefined path which is made generation and com
 * 1.'circle' returns x,y value in circle with radius 1m, from the origin.
 * 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
 * 3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
+##Path Following in a square
+###Genrating points on Square path
+The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure pursit algorithm to move the vehicle in this rectangle.
+###Finding the closest point in Rectangular path from current location
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
@@ -37,8 +43,8 @@ Connect to your vehicle getting mocap data via :
 # E-Stop Functionality
 The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
 ## Lidar
-The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m.It gives us inf.### Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold.Speed is updated to -10.Once it is removed speed takes back to course of origional speed.
-The code is incorporated with pure pursit path planning with speed controller.
+The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf.### Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
+The code is incorporated with pure pursuit path planning with speed controller.
 
 
 # Parellel parking functionality
