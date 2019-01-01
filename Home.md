@@ -38,6 +38,20 @@ savetxt("/home/nvidia/El2425_Automatic_Control_Group1/planned_path.csv", array(s
 
 ### Adding speed control
 In order for the smooth turning of the vehicle around the corners, the vehicle must be slowed down, therefore, a speed control function is also added.
+``` 
+def __choose_speed(self, phi):
+        max_speed = 20
+        min_speed = 20
+        min_ang = pi / 48
+        max_ang = pi / 6
+        if abs(phi) < min_ang:
+            speed = max_speed
+        elif abs(phi) > max_ang:
+            speed = min_speed
+        else:
+            speed = max_speed - (max_ang - min_ang) * (max_speed - min_speed)
+       return speed
+```
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
