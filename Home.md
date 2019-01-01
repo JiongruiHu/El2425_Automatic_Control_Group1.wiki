@@ -12,9 +12,20 @@ The aim is to follow a particle predefined path which is made generation and com
 * 3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
 
 # Path Following in a square
-## Genrating points on Square path
+## Generating points on Square path
 The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure pursit algorithm to move the vehicle in this rectangle.
-## Finding the closest point in Rectangular path from current location
+## Finding the closest point in Rectangular path from the current location
+```def closest_point():
+  global xr,yr,path
+  closest=dist((xr,yr),path[0])
+  point=0
+  for i in range(0,len(path)):
+    distance=dist((xr,yr),path[i])
+    if(distance<closest):
+      closest = distance
+      point=i
+```return point
+
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
@@ -22,7 +33,7 @@ The look-ahead distance is how far along the path the vehicle should look from t
 
 
 Subscribing to ROS-SEVA1/odom, odometry gives us initial vehicle pose controller
-The iteration is runned while the self-path points are not empty or it hasnt reached the goal.
+The iteration is run while the self-path points are not empty or it hasn't reached the goal.
 the heading is the initial angular pose.L is length between front and rear tyre=0.32,ld is the distnce between intial pose from mocap and intial self goal,Des_heading  gives us the desied angle to move in curve,phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
 _logic:if des is more then 45_
 _make phi 45_
