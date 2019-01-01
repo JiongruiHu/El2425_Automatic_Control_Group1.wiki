@@ -47,10 +47,29 @@ _make phi 45_
 _if des_phi is less then -45 make it -45._
 _else make phi=des phi_
 repeat this iteration till x,y reaches the goal within the tolerance level set by the user,in our case it is 0.1
+```
+des_heading = arctan2((yg - yr), (xg - xr))
+    ld = dist((xr,yr),(xg,yg))
+    headErr = des_heading - current_heading
+    if headErr > pi:
+        headErr = -2 * pi + headErr
+    if headErr < -1 * pi:
+        headErr = 2 * pi + headErr
+    curv = 2 * sin(headErr) / ld
+    des_phi = arctan(0.32 * curv)
+```
+```
 
-
-
-
+if headErr > pi/2 or des_phi > pi/4:  # or 100
+        phi = pi/4
+    elif headErr < -pi/2 or des_phi < -pi/4:  # or -100
+        phi = -pi/4
+    else:
+        phi = des_phi
+    print('real phi',(phi*180/pi))
+    steer= -1*int(100/(pi/4)*phi)
+```
+The steer is published out on ROS.
 
 # E-Stop Functionality
 The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
