@@ -117,8 +117,8 @@ def obstacle_detected(angles,ranges):
 
 # Parallel parking functionality
 
-## Rectangular path following and detection integration with parallel parking
-
+## Rectangular path following and detection or integration with parallel parking
+The vehicle runs into a rectangular path from any current location inside the lab, as described above in this document.The lidar looks for an obstacle(vehicle) in an angle range from 
 ## Finding the parking space
 ## Parallel parking 
 ## Reverse parking
