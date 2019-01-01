@@ -1,6 +1,14 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
 
 The location of the vehicle is detected by the motion cameras placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
+### Interfacing the vehicle to lab environment 
+commands to run before running the controller.
+Connect to SML lab server-
+_ssh nvidia@11.0.1.5_
+_Password: Nevada
+
+Connect to your vehicle getting mocap data via :
+ roslaunch low_level_interface SVEA1.launch
 
 # Path Following functionality
 The aim is to follow a particle predefined path which is made generation and combination of points. 
@@ -42,14 +50,7 @@ repeat this iteration till x,y reaches the goal within the tolerance level set b
 
 
 
-### Interfacing the vehicle to lab environment 
-commands to run before running the controller.
-Connect to SML lab server-
-_ssh nvidia@11.0.1.5_
-_Password: Nevada
 
-Connect to your vehicle getting mocap data via :
- roslaunch low_level_interface SVEA1.launch
 
 # E-Stop Functionality
 The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
