@@ -181,6 +181,7 @@ The  vechile stops at the edge of second corern at a certain outward distance th
         self.__pure_pursuit()
         self.parked = False
 ```
+
 ## Forward parking
 The vehicle moves forward into the parking space,alligns into the parking space turns the steering angle once it reaches the parking space and then moves backward.
 ```
