@@ -115,6 +115,6 @@ def obstacle_detected(angles,ranges):
 ```
 
 
-# Parellel parking functionality
+# Parallel parking functionality
 
-## Recatangualar path follwing and detection integration with parellel parking
+## Rectangular path following and detection integration with parallel parking
