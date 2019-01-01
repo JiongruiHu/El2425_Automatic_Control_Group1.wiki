@@ -187,6 +187,7 @@ The  vechile stops at the edge of second corern at a certain outward distance th
 ![reverse parklng representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/46498321_529978290746772_454173932350603264_n.png)
 ## Forward parking
 The vehicle moves forward into the parking space,alligns into the parking space turns the steering angle once it reaches the parking space and then moves backward.
+![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48266716_272348343429046_3524006510155792384_n.png)
 ```
 def parallell_parking_forwards(self):
         self.going_backwards = False
