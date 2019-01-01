@@ -1,14 +1,9 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
 
 The location of the vehicle is detected by the motion cameras placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
-### Interfacing the vehicle to lab environment 
-commands to run before running the controller.
-Connect to SML lab server-
-_ssh nvidia@11.0.1.5_
-_Password: Nevada
-
-Connect to your vehicle getting mocap data via :
- roslaunch low_level_interface SVEA1.launch
+### Interfacing the vehicle to lab environment
+commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
+Connect to your vehicle getting mocap data via: roslaunch low_level_interface SVEA1.launch
 
 # Path Following functionality
 The aim is to follow a particle predefined path which is made generation and combination of points. 
@@ -34,6 +29,16 @@ The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, f
       point=i
 ```
 This closest point becomes the current point then passed on to pure-pursit algorithm to move the vehicle in this rectangle.
+## Task 1 For Demonstration
+A challenging predefined path is given to run, path points are saved in a csv file and pulled by the pure pursuit algorithm to run the vehicle in the following track. 
+```
+savetxt("/home/nvidia/El2425_Automatic_Control_Group1/planned_path.csv", array(self.path), delimiter=",")
+
+```
+
+### Adding speed control
+In order for the smooth turning of the vehicle around the corners, the vehicle must be slowed down, therefore, a speed control function is also added.
+
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
