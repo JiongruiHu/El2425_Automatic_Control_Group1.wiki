@@ -10,10 +10,11 @@ The aim is to follow a particle predefined path which is made generation and com
 * 1.'circle' returns x,y value in circle with radius 1m, from the origin.
 * 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
 * 3. Ellipse the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
-##Path Following in a square
-###Genrating points on Square path
+
+#Path Following in a square
+##Genrating points on Square path
 The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure pursit algorithm to move the vehicle in this rectangle.
-###Finding the closest point in Rectangular path from current location
+##Finding the closest point in Rectangular path from current location
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
