@@ -92,6 +92,25 @@ The steer is published out on ROS.
 
 # E-Stop Functionality
 The Vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
+```
+def obstacle_detected(angles,ranges):
+    global DETECTED, Estop, WAITING_FOR_START
+    threshold_dist = 0.4
+    none_detected = True
+    for i in range(len(angles)):
+        if abs(angles[i]) < pi/6:
+            if ranges[i] < threshold_dist:
+                Estop = 1
+        if abs(angles[i] - pi/2) < pi/20:
+            if ranges[i] < threshold_dist:
+                if not WAITING_FOR_START:
+                    DETECTED = True
+                else:
+                    none_detected = False
+    if none_detected:
+         WAITING_FOR_START = False
+```
+
 ## Lidar
 The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf.### Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
 The code is incorporated with pure pursuit path planning with speed controller.
