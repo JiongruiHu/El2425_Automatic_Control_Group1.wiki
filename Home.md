@@ -142,7 +142,7 @@ x,_y = path[current_point]
 ```
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
-The basic idea is detect the corners on the vehicles parked inorder to find the parking spot.In other words,look for the range value of lidar once the parking is activated,it will be constant while its detecting the vehicle(First corner) and then decrease when there is parking gap and again increase when next parellel vehicle is detected(Second corner).Therfore  we use this angles of these corner detections to move the vehicle in reverse or forward parking.if the gap is less then 0.7 then reverse park otherwise forward park. 
+The basic idea is detect the corners on the vehicles parked inorder to find the parking spot.In other words,look for the range value of lidar once the parking is activated,it will be constant while its detecting the vehicle(First corner) and then decrease when there is parking gap and again increase when next parellel vehicle is detected(Second corner).Therfore  we use this angles of these corner detections to move the vehicle in reverse or forward parking.if the gap is between 0.7 and 1.2m  then reverse park otherwise forward park if more then 1.2m. 
 
 ## Changing lane
 It is important to have certain outward distance from the parking spot as it affects parking, the vehicle Changes a linear path to another in a certain outward distance away.
