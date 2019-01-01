@@ -179,5 +179,23 @@ The  vechile stops at the edge of second corern at a certain outward distance th
         self.parked = False
 ```
 ## Forward parking
+The vehicle moves forward into the parking space,alligns into the parking space turns the steering angle once it reaches the parking space and then moves backward.
+```
+def parallell_parking_forwards(self):
+        self.going_backwards = False
+        self.going_forwards = True
+        rospy.sleep(1.0)
+        xr, yr, __ = self.__find_current_position()
+        outward_distance = -0.15
+        parallell_distance = -0.2
+        x_goal = self.pp_corner[0] + parallell_distance * cos(self.pp_heading) - outward_distance * sin(self.pp_heading)
+        y_goal = self.pp_corner[1] + parallell_distance * sin(self.pp_heading) + outward_distance * cos(self.pp_heading)
+        self.path = adjustable_path_points("linear", (xr, yr), goal=(x_goal, y_goal))
+        print("Building path...")
+        # self.path = steerings
+        self.ld = 0.25
+        self.change_to_forward()
+        self.__pure_pursuit()
+```
 
 ## Leaving the parking space and joining the path
