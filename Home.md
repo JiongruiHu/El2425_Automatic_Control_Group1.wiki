@@ -118,3 +118,9 @@ def obstacle_detected(angles,ranges):
 # Parallel parking functionality
 
 ## Rectangular path following and detection integration with parallel parking
+
+## Finding the parking space
+## Parallel parking 
+## Reverse parking
+
+## coming out of parking space and joining the path
