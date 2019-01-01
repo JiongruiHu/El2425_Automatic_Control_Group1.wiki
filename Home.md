@@ -140,7 +140,7 @@ x,_y = path[current_point]
 ```
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
-##changing lane
+## changing lane
 ## Parallel parking 
 ## Reverse parking
 
