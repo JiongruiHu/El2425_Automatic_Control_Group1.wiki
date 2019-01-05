@@ -142,12 +142,101 @@ x,_y = path[current_point]
 ```
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
-The basic idea is detect the corners on the vehicles parked inorder to find the parking spot.In other words,look for the range value of lidar once the parking is activated,it will be constant while its detecting the vehicle(First corner) and then decrease when there is parking gap and again increase when next parellel vehicle is detected(Second corner).Therfore  we use this angles of these corner detections to move the vehicle in reverse or forward parking.if the gap is between 0.7 and 1.2m  then reverse park otherwise forward park if more then 1.2m. 
+Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
 ![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
 
-## Changing lane
-It is important to have certain outward distance from the parking spot as it affects parking, the vehicle Changes a linear path to another in a certain outward distance away.
+INSERT DESCRIPTIVE PICTURE HERE.
+THIS PICTURE SHOULD DESCRIBE WHAT A LIDAR SCAN LOOKS LIKE AND WHICH CORNERS ARE THE FIRST AND SECOND
+
+Since the results of the lidar scans take the form of a series of angles with corresponding distance to the nearest obstacle in that direction, finding the corner of the closer vehicle is a simple matter of determining the first angle, after the 90 degree angle to the right of the car, where the distance makes a positive jump discontinuity. The corresponding angle and distance, along with the SVEA vehicle’s current position and heading, uniquely determines the position of the first corner.
+
+Finding the position of the second corner is more difficult. The logic goes as follows: The second angle of the second corner is the last scan point counting from the right and forwards, facing to the right and closer than some threshold distance from the SVEA vehicle, where the distance is smaller than the previous scan point. However, since the second corner is much further away than the first, the gap between two scan points is in general much larger. Thus, the accuracy of the positioning is lower than for the first corner. Thus this position is only used for an initial estimate - when necessary, the second corner is more accurately determined, see “Parking lot measurement”.
+
+The scanning continues until both corners have been found.
+
+CODE: PREEMPTIVE CORNER FINDING (if any)
+## Forward parking
+
+
+Using the estimated positions of the two corners, it is possible to estimate the length of the parking lot. If this is greater than some threshold distance, parallel parking is unnecessary, and the vehicle thereby initiates forward parking.
+
+In forward parking mode, the vehicle calculates an arctangens path based on the first corner and its own current heading, see below picture.
+
+INSERT DESCRIPTIVE PICTURE HERE
+THIS PICTURE SHOULD SHOW THE ARCTAN PATH USED FOR FORWARD PARKING
+![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48266716_272348343429046_3524006510155792384_n.png)
+
+It then follows said path as described in “Path following functionality”, upon which it stops.
+
 ```
+    ## Creates an arctan path which it lets the pure pursuit algorithm follow until it ends, based on the calculated corners.
+    def forward_parking(self):
+        outward_distance = 0.3
+        parallel_distance = -0.4
+        heading = arctan2(self.path[1][1] - self.path[0][1], self.path[1][0] - self.path[0][0])
+        start_x = parallel_distance * cos(heading) - outward_distance * sin(heading) + self.fp_corner[0]
+        start_y = parallel_distance * sin(heading) + outward_distance * cos(heading) + self.fp_corner[1]
+        print("Start position: ", (start_x, start_y))
+        self.path = adjustable_path_points("parking_forward", (start_x, start_y), heading=heading)
+        self.has_parking_spot = False
+        self.pp_heading = heading
+        self.parked = True
+```
+## Parking lot measurement
+If the lot is estimated to be shorted than the above threshold distance, the vehicle will not attempt forward parking. Instead, it will drive along its linear path until it is side by side with
+the vehicle in front. It will then immediately scan to its right, which will provide a more accurate measurement of the position of the second corner.
+
+Using this corner, the program will re-calculate the length of the parking lot. If it is found to be longer than another (shorter) threshold distance, the car will realign in order to prepare for parallel parking.
+
+```
+def parking_stop(self, data):
+        angles = arange(data.angle_min, data.angle_max + data.angle_increment, data.angle_increment)
+        ranges = data.ranges
+        parking_threshold = 0.7
+        pp_len_threshold = 0.7  # Length of gap, subject to change
+        for i in range(len(angles)):
+            if (angles[i] < pi / 2 + pi / 50) and (angles[i] > pi / 2 - pi / 50):
+                if self.parking_identified == -1:       # Finding corners preemptively
+                    self.preemptive_corner_finding(ranges, angles)
+                elif self.parking_identified == 0:            # No lot identified yet
+                    if ranges[i] < parking_threshold:
+                        return
+                    elif angles[i+1] > pi / 2 + pi / 50 or angles[i+1] < pi / 2 - pi / 50:    # All relevant angles passed test
+                        # Identified start of lot
+                        self.parking_lot_start = [self.car_pose.pose.pose.position.x, self.car_pose.pose.pose.position.y]
+                        self.parking_identified = 1
+                        # Change lane to be sufficiently close to parked vehicles
+                        path_heading = arctan2(self.path[1][1] - self.path[0][1], self.path[1][0] - self.path[0][0])
+                        xr,yr,_ = self.__find_current_position()
+                        gamma = arctan2(self.pp_corner[1]-yr, self.pp_corner[0]-xr)
+                        dl = dist((xr,yr),self.pp_corner)
+                        self.current_start_distance = dl*sin(path_heading-gamma)
+                        outward_distance_to_move = 0.3 - self.current_start_distance    # Lane adjustment
+                        self.change_lane(parallell_distance=2.0, outward_distance=outward_distance_to_move)
+                elif ranges[i] < parking_threshold and self.parking_identified == 1:    # Start but not end of lot identified
+                    parking_lot_end = [self.car_pose.pose.pose.position.x, self.car_pose.pose.pose.position.y]
+                    self.parking_lot_dist = dist(parking_lot_end, self.parking_lot_start)   # Checks that the lot is long enough
+                    if self.parking_lot_dist > pp_len_threshold:
+                        self.has_parking_spot = True
+                    if self.has_parking_spot:
+                        self.parking_identified = 2             # parking_stop will detect no more lots
+                        self.generate_obs_list(angles, ranges)
+                        self.pp_range = ranges[i]
+                        self.pp_angle = angles[i]
+                        self.__set_pp_corner(data)
+                        self.parallell_parking_start()
+                    elif self.parking_lot_dist > 0.03:          # Fix for slanted walls of obstacles.
+                        self.parking_identified = 0
+                    else:
+                        self.tried = True
+```
+
+
+## Realignment
+Upon finding the parking lot too short to forward park, the vehicle will use the estimated position of the second corner to change its lane - that is, following a linear path that is parallel to its currently followed path but which keeps itself a certain outward distance away from the longer side of the vehicle in front.
+
+```
+ ## Changes a linear path to another parallel one, a certain outward_distance away, with a length of parallel distance
  def change_lane(self, parallell_distance, outward_distance):
         initial_p_dist = 0.2
         xr, yr, __ = self.__find_current_position()
@@ -160,13 +249,36 @@ It is important to have certain outward distance from the parking spot as it aff
         x_goal, y_goal = xr + x_distance, yr + y_distance
         self.path = adjustable_path_points("linear", (x_start, y_start), (x_goal, y_goal))
 ```
+Upon measuring the second corner as described above, the vehicle will reposition itself by following a linear path to a certain point in relation to the second corner.
+```
+## Finds the preferred position and start point of backwards path based on a recently measured corner, and goes there.
+    def parallell_parking_start(self):
+        #Car positioning
+        self.pp_heading = self.current_heading
+        parallell_distance = 0.5        # Distance in the car's direction between corner and starting point
+        outward_distance = 0.3      # Same, but to the left
+        xg = self.pp_corner[0] + (parallell_distance * cos(self.current_heading)) - (outward_distance*sin(self.current_heading))
+        yg = self.pp_corner[1] + (parallell_distance * sin(self.current_heading)) + (outward_distance*cos(self.current_heading))
+        xr, yr, __ = self.__find_current_position()
+        start_path = adjustable_path_points("linear", (xg, yg), (xg, yg))
+        self.path = start_path      # Causes the pure pursuit algorithm to readjust to the new path
+        #Arctan start point
+        Atan_parallell_distance = 0.29        # Distance in the car's direction between corner and starting point
+        Atan_outward_distance = 0.4      # Same, but to the left
+        Atan_x = self.pp_corner[0] + (Atan_parallell_distance * cos(self.current_heading)) - (Atan_outward_distance*sin(self.current_heading))
+        Atan_y = self.pp_corner[1] + (Atan_parallell_distance * sin(self.current_heading)) + (Atan_outward_distance*cos(self.current_heading))
+        self.Atan_start = [Atan_x, Atan_y]
+        self.preparing_to_park = True
+```
 ## Parallel parking
-Based on the distance of the parking space forward and reverse parking is decided.
-  #if the car back parked, then it should use the same path it parks
-    # if the car forward parked, then it should drive backwards as close as possible to
-    # the car behind , then follow a path generated by backwards parking function.
-## Reverse parking
-The  vehicle stops at the edge of second corner at a certain outward distance then arctan function is used to generate a reverse arctan path which parks the vehicle backwards,the angle is then corrected and vehicle moves a certain distance forward close to the second vehicle.
+Upon repositioning itself, the vehicle will calculate an arctangens curve based on the position of the second corner and the heading of the vehicle in front. Next, it will follow this trajectory in reverse. If it reaches the end of this path, or if it fulfills all of the following conditions:
+
+* The vehicle is sufficiently far away from the car in front
+* The vehicle is sufficiently far to the right
+* The vehicle is sufficiently well aligned to the currently parked obstacles
+
+the vehicle will stop. After this, it will reposition itself by going forwards to a point slightly behind the obstacle in front.
+
 ```
  def parallell_parking_backwards(self):
         self.preparing_to_park = False
@@ -185,9 +297,7 @@ The  vehicle stops at the edge of second corner at a certain outward distance th
         self.parked = False
 ```
 ![reverse parking representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/46498321_529978290746772_454173932350603264_n.png)
-## Forward parking
-The vehicle moves forward into the parking space,alligns into the parking space turns the steering angle once it reaches the parking space and then moves backward.
-![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48266716_272348343429046_3524006510155792384_n.png)
+
 ```
 def parallell_parking_forwards(self):
         self.going_backwards = False
@@ -207,11 +317,12 @@ def parallell_parking_forwards(self):
 ```
 
 ## Leaving the parking space and joining the path
-This function is used to leave the parking space after a certain time.This is done using adjustable path function based on the goal position which heading (which is based distance ranges).
-Once it comes out of the parking space it rejoins the the rectangular path again,which is described in the text above.
+Whether the vehicle performed forward parking or parallel parking, the vehicle may leave the parking lot. In fact, in the current version of the code, it will begin to do so after a few seconds. In this endeavor, the vehicle first determines the distance to the obstacle behind it using the lidar. After this, it drives, in reverse, as far back as this  measurement allows without crashing. Finally, it follows an arctangens path forwards out of the parking lot, which finishes the parking process. It will then drive along the rectangle for a while before attempting to detect a new parking lot.
+
 ```
- def leave_from_parking(self, howparked):
-        #preprocess the scan data, take away the inf datas
+ ## Looks behind the vehicle, goes as far back as it can, and follow an arctan path out of the parking lot
+    def leave_from_parking(self, howparked):
+        # Preprocess the scan data, remove infinity noise
         self.doing_forward_parking = False
         self.has_parking_spot = True
         data = self.scan
@@ -225,16 +336,13 @@ Once it comes out of the parking space it rejoins the the rectangular path again
         xr, yr, heading = self.__find_current_position(reversed=False)
         idx_minangles = argmin(abs(array(filtered_angles)+(heading - self.pp_heading)))
         backward_dist = filtered_ranges[idx_minangles]
-        look_dist = 0.22 if howparked == "backward_parking" else 0.28
+        look_dist = 0.22 if howparked == "backward_parking" else 0.28       # Heuristic
         in_dist = 0.05
         goal_pos_x = xr - (backward_dist - look_dist) * cos(self.pp_heading) + in_dist * sin(self.pp_heading)
         goal_pos_y = yr - (backward_dist - look_dist) * sin(self.pp_heading) - in_dist * cos(self.pp_heading)
         self.path = adjustable_path_points("linear", (xr, yr), goal=(goal_pos_x, goal_pos_y))
-        print("I am here 3")
         self.change_to_reversed()
-        print("i am stucked")
         self.__pure_pursuit()
-        print("I am here 4")
         rospy.sleep(1.0)
 
         if howparked == "forward_parking":
@@ -242,7 +350,7 @@ Once it comes out of the parking space it rejoins the the rectangular path again
             self.ld = 0.32
 
         if howparked == "backward_parking":
-           
+            print("i am here 5")
             print(self.pp_heading)
             self.path = adjustable_path_points("parking",(goal_pos_x, goal_pos_y), heading=self.pp_heading + pi)
             self.ld = 0.32
