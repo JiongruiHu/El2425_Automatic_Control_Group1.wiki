@@ -156,7 +156,7 @@ Finding the position of the second corner is more difficult. The logic goes as f
 The scanning continues until both corners have been found.
 ![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
 
-CODE: PREEMPTIVE CORNER FINDING (if any)
+
 ```
 def preemptive_corner_finding(self, ranges, angles):
         i = 0
