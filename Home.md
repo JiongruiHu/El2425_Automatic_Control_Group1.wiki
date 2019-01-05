@@ -145,15 +145,16 @@ x,_y = path[current_point]
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
 Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
-![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
-
 ![parking gap representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar.jpg)
+
+
 
 Since the results of the lidar scans take the form of a series of angles with corresponding distance to the nearest obstacle in that direction, finding the corner of the closer vehicle is a simple matter of determining the first angle, after the 90 degree angle to the right of the car, where the distance makes a positive jump discontinuity. The corresponding angle and distance, along with the SVEA vehicle’s current position and heading, uniquely determines the position of the first corner.
 
 Finding the position of the second corner is more difficult. The logic goes as follows: The second angle of the second corner is the last scan point counting from the right and forwards, facing to the right and closer than some threshold distance from the SVEA vehicle, where the distance is smaller than the previous scan point. However, since the second corner is much further away than the first, the gap between two scan points is in general much larger. Thus, the accuracy of the positioning is lower than for the first corner. Thus this position is only used for an initial estimate - when necessary, the second corner is more accurately determined, see “Parking lot measurement”.
 
 The scanning continues until both corners have been found.
+![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
 
 CODE: PREEMPTIVE CORNER FINDING (if any)
 ## Forward parking
