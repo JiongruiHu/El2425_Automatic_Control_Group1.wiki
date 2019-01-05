@@ -145,7 +145,7 @@ x,_y = path[current_point]
 once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
 Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
-![parking gap representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar.jpg)
+![parking gap lidar](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar%20(1).jpg)
 
 
 
