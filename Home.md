@@ -1,5 +1,5 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
-![logic diagram](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/automatic%20control.jpg)
+![Logic flow diagram](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/automatic%20control%20(2).jpg)
 The location of the vehicle is detected by the motion cameras placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
 ### Interfacing the vehicle to lab environment
 commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
