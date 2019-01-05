@@ -147,8 +147,7 @@ once its detected and alligned the next phase is to detect the parking space.
 Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
 ![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
 
-INSERT DESCRIPTIVE PICTURE HERE.
-THIS PICTURE SHOULD DESCRIBE WHAT A LIDAR SCAN LOOKS LIKE AND WHICH CORNERS ARE THE FIRST AND SECOND
+![parking gap representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar.jpg)
 
 Since the results of the lidar scans take the form of a series of angles with corresponding distance to the nearest obstacle in that direction, finding the corner of the closer vehicle is a simple matter of determining the first angle, after the 90 degree angle to the right of the car, where the distance makes a positive jump discontinuity. The corresponding angle and distance, along with the SVEA vehicle’s current position and heading, uniquely determines the position of the first corner.
 
