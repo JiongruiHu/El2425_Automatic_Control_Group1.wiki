@@ -59,7 +59,8 @@ The lidar gives us min and max angle of vision, correspondingly to each index th
 The code is incorporated with pure pursuit path planning with speed controller.
 
 ## PurePursit Tracking
- It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
+This section is used to move the vehicle to a given points-which are input to this function. 
+It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
 
 ![Geometry of the pure pursuit algorithm](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/Geometry-of-the-pure-pursuit-algorithm.jpg)
@@ -95,7 +96,7 @@ if headErr > pi/2 or des_phi > pi/4:  # or 100
     print('real phi',(phi*180/pi))
     steer= -1*int(100/(pi/4)*phi)
 ```
-The steer is published out on ROS.
+The steer is published out on ROS which updates the angle and speed of the vehicle making it reach goal points
 
 
 
