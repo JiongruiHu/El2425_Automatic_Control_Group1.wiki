@@ -6,7 +6,7 @@ The location of the vehicle is detected by the motion cameras placed inside the 
 commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
 Connect to your vehicle getting mocap data via: roslaunch low_level_interface SVEA1.launch
 
-# Path point genration functiona
+# Path point generation function
 The aim is to follow a particle predefined path which is made generation and combination of points. 
 
 (Path_points.py does this task).The Arena is 4x4m hence we have taken 36 points
@@ -14,11 +14,10 @@ The aim is to follow a particle predefined path which is made generation and com
 * 1.'circle' returns x,y value in circle with radius 1m, from the origin.
 * 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
 * 3.'Ellipse'the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
-
-# Path Following in a square
-## Generating points on Square path
+* 4.Rectangle-which is used as a default case.
+## Generating points on a rectangle path
 The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure-pursuit algorithm to move the vehicle in this rectangle.
-## Finding the closest point in Rectangular path from the current location
+### Finding the closest point in Rectangular path from the current location
 ```def closest_point():
   global xr,yr,path
   closest=dist((xr,yr),path[0])
@@ -36,7 +35,6 @@ A challenging predefined path is given to run, path points are saved in a csv fi
 savetxt("/home/nvidia/El2425_Automatic_Control_Group1/planned_path.csv", array(self.path), delimiter=",")
 
 ```
-
 ### Adding speed control
 In order for the smooth turning of the vehicle around the corners, the vehicle must be slowed down, therefore, a speed control function is also added.
 ``` 
@@ -53,6 +51,12 @@ def __choose_speed(self, phi):
             speed = max_speed - (max_ang - min_ang) * (max_speed - min_speed)
        return speed
 ```
+Also ,the vehicle should stop immediately if it detects an obstacle.
+### E-Stop Functionality
+The vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
+#### Lidar
+The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf. Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
+The code is incorporated with pure pursuit path planning with speed controller.
 
 ## PurePursit Tracking
  It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
@@ -93,11 +97,7 @@ if headErr > pi/2 or des_phi > pi/4:  # or 100
 ```
 The steer is published out on ROS.
 
-# E-Stop Functionality
-The vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
-## Lidar
-The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf. Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
-The code is incorporated with pure pursuit path planning with speed controller.
+
 
 # Parallel parking functionality
 
