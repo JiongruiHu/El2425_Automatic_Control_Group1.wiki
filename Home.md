@@ -6,7 +6,7 @@ The location of the vehicle is detected by the motion cameras placed inside the 
 commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
 Connect to your vehicle getting mocap data via: roslaunch low_level_interface SVEA1.launch
 
-# Path Following functionality
+# Path point genration functiona
 The aim is to follow a particle predefined path which is made generation and combination of points. 
 
 (Path_points.py does this task).The Arena is 4x4m hence we have taken 36 points
