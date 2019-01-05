@@ -164,9 +164,7 @@ Using the estimated positions of the two corners, it is possible to estimate the
 
 In forward parking mode, the vehicle calculates an arctangens path based on the first corner and its own current heading, see below picture.
 
-INSERT DESCRIPTIVE PICTURE HERE
-
-THIS PICTURE SHOULD SHOW THE ARCTAN PATH USED FOR FORWARD PARKING
+![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/forwardpark.jpg)
 
 ![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48266716_272348343429046_3524006510155792384_n.png)
 
