@@ -157,6 +157,106 @@ The scanning continues until both corners have been found.
 ![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
 
 CODE: PREEMPTIVE CORNER FINDING (if any)
+```
+def preemptive_corner_finding(self, ranges, angles):
+        i = 0
+        filtered_ranges = []
+        filtered_angles = []
+        for i in range(len(ranges)):
+            if ranges[i] < 12:  # Filters away "infinity noise"
+                filtered_ranges.append(ranges[i])
+                filtered_angles.append(angles[i])
+        tmpAngles, tmpRanges = [], []
+        for i in range(len(filtered_angles)):
+            if (0<= angles[i] < pi):    # Only looks in the right demicircle (left of lidar)
+                tmpAngles.append(filtered_angles[i])
+                tmpRanges.append(filtered_ranges[i])
+        # Next, we only look at the values that are in front of the angle with the closest range.
+        newAngles = tmpAngles[argmin(tmpRanges):]  # newAngles is from the angles where the shortest range starts
+        newRanges = tmpRanges[argmin(tmpRanges):]  # newRanges is from the shortest range
+        DeltaRanges = [j - i for i, j in zip(newRanges[:-1], newRanges[1:])]  # first derivative of ranges
+        first_corner_x, first_corner_y = None, None
+        second_corner_x, second_corner_y = None, None
+        for i in range(len(DeltaRanges)):
+            # If there is a positive jump discontinuity in distance after the closest value, we found the first corner
+            if DeltaRanges[i] > 0.15:   
+                first_corner_idx = i
+                l1 = newRanges[first_corner_idx]
+                # Local coordinates of vehicle in behind
+                first_corner_x = -l1 * cos(newAngles[first_corner_idx])
+                first_corner_y = -l1 * sin(newAngles[first_corner_idx])
+                # If we find the first corner, we start looking for the second
+                if first_corner_x and not self.found_path:
+                    xr, yr, heading = self.__find_current_position()
+                    first_corner_x_real = xr + first_corner_x * cos(heading) - first_corner_y * sin(heading)
+                    first_corner_y_real = yr + first_corner_x * sin(heading) + first_corner_y * cos(heading)
+                    close_point_x = -newRanges[0] * cos(newAngles[0])
+                    close_point_y = -newRanges[0] * sin(newAngles[0])
+                    close_point_x_real = xr + close_point_x * cos(heading) - close_point_y * sin(heading)
+                    close_point_y_real = yr + close_point_x * sin(heading) + close_point_y * cos(heading)
+                    vehicle_heading = arctan2(first_corner_y_real - close_point_y_real,
+                                              first_corner_x_real - close_point_x_real)
+                    path_length = 2
+                    outward_distance = 0.3
+                    start_point_x = close_point_x_real - outward_distance * sin(vehicle_heading)
+                    start_point_y = close_point_y_real + outward_distance * cos(vehicle_heading)
+                    goal_point_x = start_point_x + path_length * cos(heading)
+                    goal_point_y = start_point_y + path_length * sin(heading)
+                    #self.path = adjustable_path_points("linear", (start_point_x, start_point_y),
+                    #                                   (goal_point_x, goal_point_y))
+                    self.found_path = True
+                DeltaRanges.reverse()       # Look for the last point, closer than l2 meters, where the distances increase
+                for j in range(len(DeltaRanges)):
+                    if DeltaRanges[j] < -0.01:
+                        second_corner_idx = len(DeltaRanges) - 1 - j
+                        l2 = newRanges[second_corner_idx]
+                        if l2 < 2.0:
+                            test_corner_y = -l2 * sin(newAngles[second_corner_idx])
+                            if abs(test_corner_y - first_corner_y) <= 0.1:
+                                #print("Angle: ",newAngles[second_corner_idx])
+                                #print("Range: ",newRanges[second_corner_idx])
+                                #print("MinAngle: ",newAngles[0])
+                                #print("MinRange: ",newRanges[0])
+                                second_corner_x = -l2 * cos(newAngles[second_corner_idx])
+                                second_corner_y = -l2 * sin(newAngles[second_corner_idx])
+                                break
+                break
+
+        # Calculate the distance between the 1st corner and 2nd corner
+        if second_corner_x:
+            self.parking_lot_dist = dist((first_corner_x, first_corner_y), (second_corner_x, second_corner_y))
+        else:
+            return
+        if 0.7 <= self.parking_lot_dist < 1.1:      # Prepare for parallel parking using parking_stop
+            self.has_parking_spot = True
+            self.current_start_distance = -second_corner_y       
+            self.parking_identified = 0     
+            print("Preparing parallel parking, the distance <1.1")
+            xr, yr, heading = self.__find_current_position()
+            second_corner_x_real = xr + second_corner_x * cos(heading) - second_corner_y * sin(heading)
+            second_corner_y_real = yr + second_corner_x * sin(heading) + second_corner_y * cos(heading)
+            self.pp_corner = (second_corner_x_real, second_corner_y_real)
+            print("Second corner :", (second_corner_x_real, second_corner_y_real))
+
+        elif self.parking_lot_dist >= 1.1: # Prepare for forwardparking
+            # self.has_parking_spot = True
+            self.parking_identified = 3     # find large parking spot
+            xr, yr, heading = self.__find_current_position()
+            first_corner_x_real = xr + first_corner_x * cos(heading) - first_corner_y * sin(heading)
+            first_corner_y_real = yr + first_corner_x * sin(heading) + first_corner_y * cos(heading)
+            second_corner_x_real = xr + second_corner_x * cos(heading) - second_corner_y * sin(heading)
+            second_corner_y_real = yr + second_corner_x * sin(heading) + second_corner_y * cos(heading)
+            self.fp_corner = (first_corner_x_real, first_corner_y_real)
+            print("Preparing forward parking,dist > 1.1")
+            print("First corner local: ",(first_corner_x, first_corner_y))
+            print("First corner :", self.fp_corner)
+            print("Distances :", self.parking_lot_dist)
+            print("Second corner :", (second_corner_x_real, second_corner_y_real))
+            self.ld = 0.32
+            self.doing_forward_parking = True
+            self.forward_parking()
+            # just drive in directly
+```
 ## Forward parking
 
 
