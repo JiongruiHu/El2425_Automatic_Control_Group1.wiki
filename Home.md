@@ -9,14 +9,14 @@ Connect to your vehicle getting mocap data via: roslaunch low_level_interface SV
 # Path point generation function
 The aim is to follow a particle predefined path which is made generation and combination of points. 
 
-(Path_points.py does this task).The Arena is 4x4m hence we have taken 36 points
+(Path_points.py does this task). The Arena is 4x4m and we have chosen to use 36 points.
 
 * 1.'circle' returns x,y value in circle with radius 1m, from the origin.
 * 2.'Linear'takes initial (x0,y0 )(-1,1) and final point x,y(1,1) the distance b/w these points is our path.
 * 3.'Ellipse'the major is 1m and minor axis is 0.5m, gives points in line space from -pi to pi.
 * 4.Rectangle-which is used as a default case.
 ## Generating points on a rectangle path
-The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the Rectangle,25 points are generated in each axis and passed on to pure-pursuit algorithm to move the vehicle in this rectangle.
+The X-axis Minimum and Maximum are defined -1 and 1.5 respectively. Similarly, for Y-axis Minimum and Maximum are defined -1.8 and 1.5. This defines the rectangle, 25 points are generated in each axis and passed on to pure-pursuit algorithm to move the vehicle in this rectangle.
 ### Finding the closest point in Rectangular path from the current location
 ```def closest_point():
   global xr,yr,path
@@ -51,24 +51,24 @@ def __choose_speed(self, phi):
             speed = max_speed - (max_ang - min_ang) * (max_speed - min_speed)
        return speed
 ```
-Also ,the vehicle should stop immediately if it detects an obstacle.
+Also, the vehicle should stop immediately if it detects an obstacle.
 ### E-Stop Functionality
-The vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).
+The vehicle should stop immediately if it encounters an obstacle in front of it. (1 meter ahead of vehicle nose is the threshold, the field of vision range is (pi-pi/6).)
 #### Lidar
 The lidar gives us min and max angle of vision, correspondingly to each index the max value of the range is 12m, if the response is more then 12m. It gives us inf. Code login checks the EStop variable to be zero if lidar is ON, Once its on and encounters range to be less then threshold. Speed is updated to -10. Once it is removed speed takes back to the course of the original speed.
 The code is incorporated with pure pursuit path planning with speed controller.
 
 ## PurePursit Tracking
-This section is used to move the vehicle to a given points-which are input to this function. 
-It computes the angular command that moves the Vehicle from its current position to reach some look-ahead point in front of the Vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
+This section is used to move the vehicle to a given point - which is input to this function. 
+It computes the angular command that moves the vehicle from its current position to reach some look-ahead point in front of the vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
 
 ![Geometry of the pure pursuit algorithm](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/Geometry-of-the-pure-pursuit-algorithm.jpg)
 
 
-Subscribing to ROS-SVEA1/odom, odometry gives us initial vehicle pose controller
+Subscribing to ROS-SVEA1/odom, odometry gives us initial vehicle pose controller.
 The iteration is run while the self-path points are not empty or it hasn't reached the goal.
-the heading is the initial angular pose.L is length between front and rear tyre=0.32,ld is the distance between initial pose from mocap and initial self-goal,Des_heading  gives us the desired angle to move in curve,phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
+The heading is the initial angular pose, L is length between front and rear tyre=0.32, ld is the distance between initial pose from mocap and initial self-goal, Des_heading  gives us the desired angle to move in curve, phi is the difference between des_heading and current heading which gives us the curve 2sin(phi)/ld,desired phi now becomes arctan(L¤curve)
 _logic: if des is more then 45_
 _make phi 45_
 _if des_phi is less then -45 make it -45._
@@ -103,7 +103,7 @@ The steer is published out on ROS which updates the angle and speed of the vehic
 # Parallel parking functionality
 
 ## Rectangular path following and detection or integration with parallel parking
-The vehicle runs into a rectangular path from any current location inside the lab, as described above in this document.The lidar looks for an obstacle(vehicle) ,and turn the boolean value(detected) true if it has found the vehicle.
+The vehicle runs into a rectangular path from any current location inside the lab, as described above in this document.The lidar looks for an obstacle(vehicle), and turn the boolean value(detected) true if it has found the vehicle.
 ```
 def obstacle_detected(angles,ranges):
     global DETECTED, Estop, WAITING_FOR_START
@@ -142,7 +142,7 @@ x,_y = path[current_point]
                         point=[_x+1,yr]
                         _point = point
 ```
-once its detected and alligned the next phase is to detect the parking space.
+Once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
 Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
 ![parking gap lidar](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar%20(1).jpg)
@@ -275,8 +275,7 @@ It then follows said path as described in “Path following functionality”, up
         self.parked = True
 ```
 ## Parking lot measurement
-If the lot is estimated to be shorted than the above threshold distance, the vehicle will not attempt forward parking. Instead, it will drive along its linear path until it is side by side with
-the vehicle in front. It will then immediately scan to its right, which will provide a more accurate measurement of the position of the second corner.
+If the lot is estimated to be shorter than the above threshold distance, the vehicle will not attempt forward parking. Instead, it will drive along its linear path until it is side by side with the vehicle in front. It will then immediately scan to its right, which will provide a more accurate measurement of the position of the second corner.
 
 Using this corner, the program will re-calculate the length of the parking lot. If it is found to be longer than another (shorter) threshold distance, the car will realign in order to prepare for parallel parking.
 
