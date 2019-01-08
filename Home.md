@@ -1,7 +1,7 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
 
 The given logic diagram gives and over view of the system,each block has been described in the document for more insights.
-![Logic flow diagram](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/automatic%20control%20(2).jpg)
+![Logic flow diagram](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/automatic%20_control.jpg)
 The location of the vehicle is detected by the motion detecting system placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
 ### Interfacing the vehicle to lab environment
 commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
@@ -64,7 +64,7 @@ This section is used to move the vehicle to a given point - which is input to th
 It computes the angular command that moves the vehicle from its current position to reach some look-ahead point in front of the vehicle. The linear velocity is constant=10. The LookAheadDistance decides how far the look-ahead point is placed.
 The look-ahead distance is how far along the path the vehicle should look from the current location to compute the angular commands. A small LookAheadDistance will cause your vehicle to move quickly towards the path.
 
-![Geometry of the pure pursuit algorithm](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/Geometry-of-the-pure-pursuit-algorithm.jpg)
+![Geometry of the pure pursuit algorithm](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/Geometry-of-the-pure-pursuit-algorithm.jpg)
 
 
 Subscribing to ROS-SVEA1/odom, odometry gives us initial vehicle pose controller.
@@ -146,7 +146,7 @@ x,_y = path[current_point]
 Once its detected and alligned the next phase is to detect the parking space.
 ## Finding the parking space
 Upon detection of an obstacle to the right of the car, the car will scan and attempt to find the corners of the obstacles forming a gap.
-![parking gap lidar](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/lidar%20(1).jpg)
+![parking gap lidar](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/lidar.jpg)
 
 
 
@@ -155,7 +155,7 @@ Since the results of the lidar scans take the form of a series of angles with co
 Finding the position of the second corner is more difficult. The logic goes as follows: The second angle of the second corner is the last scan point counting from the right and forwards, facing to the right and closer than some threshold distance from the SVEA vehicle, where the distance is smaller than the previous scan point. However, since the second corner is much further away than the first, the gap between two scan points is in general much larger. Thus, the accuracy of the positioning is lower than for the first corner. Thus this position is only used for an initial estimate - when necessary, the second corner is more accurately determined, see “Parking lot measurement”.
 
 The scanning continues until both corners have been found.
-![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48383157_329143521270301_7044843059569229824_n.jpg)
+![Parking Gap](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/image.jpg)
 
 
 ```
@@ -255,9 +255,9 @@ Using the estimated positions of the two corners, it is possible to estimate the
 
 In forward parking mode, the vehicle calculates an arctangens path based on the first corner and its own current heading, see below picture.
 
-![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/forwardpark.jpg)
+![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/forwardpark.jpg)
 
-![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/48266716_272348343429046_3524006510155792384_n.png)
+![forward parking](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/graphics/forwardparking.png)
 
 It then follows said path as described in “Path following functionality”, upon which it stops.
 
