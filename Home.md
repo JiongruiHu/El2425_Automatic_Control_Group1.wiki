@@ -1,7 +1,7 @@
 Welcome to the El2425_Automatic_Control_Group1 wiki!
 The given logic diagram gives and over view of the system,each block has been described in the document for more insights.
 ![Logic flow diagram](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/automatic%20control%20(2).jpg)
-The location of the vehicle is detected by the motion cameras placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
+The location of the vehicle is detected by the motion detecting system placed inside the lab and are pulled by subscribing to the pose-"SVEA1/odom", Odometry.
 ### Interfacing the vehicle to lab environment
 commands to run before running the controller.Connect to SML lab server-_ssh nvidia@11.0.1.5__Password: Nevada
 Connect to your vehicle getting mocap data via: roslaunch low_level_interface SVEA1.launch
