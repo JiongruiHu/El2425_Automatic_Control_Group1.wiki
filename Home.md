@@ -213,10 +213,6 @@ def preemptive_corner_finding(self, ranges, angles):
                         if l2 < 2.0:
                             test_corner_y = -l2 * sin(newAngles[second_corner_idx])
                             if abs(test_corner_y - first_corner_y) <= 0.1:
-                                #print("Angle: ",newAngles[second_corner_idx])
-                                #print("Range: ",newRanges[second_corner_idx])
-                                #print("MinAngle: ",newAngles[0])
-                                #print("MinRange: ",newRanges[0])
                                 second_corner_x = -l2 * cos(newAngles[second_corner_idx])
                                 second_corner_y = -l2 * sin(newAngles[second_corner_idx])
                                 break
@@ -236,10 +232,8 @@ def preemptive_corner_finding(self, ranges, angles):
             second_corner_x_real = xr + second_corner_x * cos(heading) - second_corner_y * sin(heading)
             second_corner_y_real = yr + second_corner_x * sin(heading) + second_corner_y * cos(heading)
             self.pp_corner = (second_corner_x_real, second_corner_y_real)
-            print("Second corner :", (second_corner_x_real, second_corner_y_real))
 
         elif self.parking_lot_dist >= 1.1: # Prepare for forwardparking
-            # self.has_parking_spot = True
             self.parking_identified = 3     # find large parking spot
             xr, yr, heading = self.__find_current_position()
             first_corner_x_real = xr + first_corner_x * cos(heading) - first_corner_y * sin(heading)
@@ -248,10 +242,6 @@ def preemptive_corner_finding(self, ranges, angles):
             second_corner_y_real = yr + second_corner_x * sin(heading) + second_corner_y * cos(heading)
             self.fp_corner = (first_corner_x_real, first_corner_y_real)
             print("Preparing forward parking,dist > 1.1")
-            print("First corner local: ",(first_corner_x, first_corner_y))
-            print("First corner :", self.fp_corner)
-            print("Distances :", self.parking_lot_dist)
-            print("Second corner :", (second_corner_x_real, second_corner_y_real))
             self.ld = 0.32
             self.doing_forward_parking = True
             self.forward_parking()
@@ -388,17 +378,14 @@ the vehicle will stop. After this, it will reposition itself by going forwards t
         rospy.sleep(1.0)
         xr, yr = self.car_pose.pose.pose.position.x, self.car_pose.pose.pose.position.y
         print("Planning path...")
-        #savetxt("/home/nvidia/catkin_ws/obs_without.csv", self.obs_list, delimiter=",")
         self.path = adjustable_path_points("parking", self.Atan_start, heading=self.pp_heading)
         self.pp_path = copy(self.path)
         print("Building path...")
-        #self.path = steerings
         self.ld = 0.35
         self.change_to_reversed()
         self.__pure_pursuit()
         self.parked = False
 ```
-![reverse parking representation](https://github.com/JiongruiHu/El2425_Automatic_Control_Group1/blob/master/46498321_529978290746772_454173932350603264_n.png)
 
 ```
 def parallell_parking_forwards(self):
@@ -412,7 +399,6 @@ def parallell_parking_forwards(self):
         y_goal = self.pp_corner[1] + parallell_distance * sin(self.pp_heading) + outward_distance * cos(self.pp_heading)
         self.path = adjustable_path_points("linear", (xr, yr), goal=(x_goal, y_goal))
         print("Building path...")
-        # self.path = steerings
         self.ld = 0.25
         self.change_to_forward()
         self.__pure_pursuit()
